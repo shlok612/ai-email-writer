@@ -9,14 +9,15 @@ function App() {
   const [generatedReply, setGeneratedReply] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
   const handleSubmit = async () => {
     setLoading(true);
     setError('');
     try {
-      const response = await axios.post("http://localhost:8080/api/email/generate", {
-       emailContent,
-       tone 
+      const response = await axios.post(`${apiUrl}/api/email/generate`, {
+        emailContent,
+        tone
       });
       setGeneratedReply(typeof response.data === 'string' ? response.data : JSON.stringify(response.data));
     } catch (error) {
