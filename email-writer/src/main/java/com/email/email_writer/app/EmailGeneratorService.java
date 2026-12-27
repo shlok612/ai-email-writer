@@ -34,7 +34,10 @@ public class EmailGeneratorService {
         );
 
         //do req and get res
-        String response =webClient.post().uri(geminiApiUrl+geminiApiKey).header("Content-type", "application/json")
+        String response = webClient.post()
+                .uri(geminiApiUrl)
+                .header("Content-Type", "application/json")
+                .header("x-goog-api-key", geminiApiKey)
                 .bodyValue(requestBody)
                 .retrieve()
                 .bodyToMono(String.class)
